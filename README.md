@@ -1,12 +1,29 @@
-# Allure : coach course et vélo synchronisé avec Garmin
+## Utiliser Allure avec ton propre Garmin
 
-Appli web pour iPhone (à installer sur l'écran d'accueil), hébergée sur GitHub Pages.
-Toutes les 3 h, une GitHub Action récupère tes activités et tes données santé sur Garmin Connect
-avec la bibliothèque de [garmin_mcp](https://github.com/Taxuspt/garmin_mcp) (python-garminconnect).
-Elle les **chiffre** avec ta phrase secrète, puis publie le site. L'appli déchiffre tout sur ton téléphone.
+L'appli est en ligne sur **https://sport.watshy.net** et tout le monde peut l'utiliser.
 
-> Avec un compte GitHub gratuit, le dépôt et le site Pages sont **publics**. Seuls des fichiers chiffrés
-> (AES-256-GCM, clé dérivée de ta phrase par PBKDF2) y sont stockés. Choisis une phrase longue.
+**Sans rien installer** : ouvre le site dans Safari, puis **Importer** tes fichiers Garmin
+(.FIT, .GPX, .TCX, .CSV ou .zip, exportés depuis Garmin Connect). Tout reste sur ton téléphone :
+rien n'est envoyé au serveur.
+
+**Avec la synchro automatique toutes les 3 h**, il te faut ton propre dépôt GitHub. Tes données y sont
+chiffrées avec ta phrase secrète. Ni le propriétaire du site ni personne d'autre ne peut les lire.
+
+1. Sur github.com, crée ta copie de ce dépôt : **Use this template → Create a new repository**,
+   en visibilité **Public**. Le compte gratuit lit les données d'un dépôt public. Elles sont chiffrées.
+2. Dans ta copie, **supprime le contenu du dossier `data/`** : ce sont les données chiffrées du propriétaire
+   du site, inutiles pour toi.
+3. Crée ton jeton Garmin et ajoute les secrets `GARMIN_TOKENS` et `SYNC_PASSPHRASE`
+   (`CALENDAR_URL` est facultatif), comme décrit dans les étapes 2 et 3 de l'installation ci-dessous.
+4. Onglet **Actions** : active les workflows si GitHub le demande, puis **Synchro Garmin → Run workflow**.
+5. Dans l'appli, va dans **Profil → Synchronisation Garmin** :
+   - **Phrase secrète** : la même que ton secret `SYNC_PASSPHRASE`
+   - **Dossier des données** : `https://raw.githubusercontent.com/TON-PSEUDO/TON-DEPOT/main/data/`
+
+   puis **Synchroniser maintenant**. Il n'y a pas besoin d'activer GitHub Pages.
+
+> Ta phrase secrète ne quitte jamais ton téléphone et ton dépôt GitHub. Choisis-la longue (4 à 5 mots) :
+> les fichiers chiffrés sont publics.
 
 ## Installation (environ 15 min, une seule fois)
 
