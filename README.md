@@ -1,3 +1,13 @@
+# Allure : coach course et vélo synchronisé avec Garmin
+
+Appli web pour iPhone (à installer sur l'écran d'accueil), en ligne sur **https://sport.watshy.net**.
+Toutes les 3 h, une GitHub Action récupère tes activités et tes données santé sur Garmin Connect
+avec la bibliothèque de [garmin_mcp](https://github.com/Taxuspt/garmin_mcp) (python-garminconnect).
+Elle les **chiffre** avec ta phrase secrète, puis les enregistre dans le dépôt. L'appli déchiffre tout sur ton téléphone.
+
+> Avec un compte GitHub gratuit, le dépôt est **public**. Seuls des fichiers chiffrés
+> (AES-256-GCM, clé dérivée de ta phrase par PBKDF2) y sont stockés. Choisis une phrase longue.
+
 ## Utiliser Allure avec ton propre Garmin
 
 L'appli est en ligne sur **https://sport.watshy.net** et tout le monde peut l'utiliser.
