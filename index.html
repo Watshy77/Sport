@@ -503,7 +503,7 @@ async function decBuf(key,buf){const b=new Uint8Array(buf);return new Uint8Array
 let syncing=false;
 async function syncGarmin(manual){
   const sy=S.sync;if(!sy||!sy.pass){if(manual)toast('Renseigne ta phrase secrète dans Profil → Synchronisation Garmin.');return}
-  if(syncing)return;if(!window.crypto||!crypto.subtle){toast('La synchro demande une page en https (GitHub Pages).');return}
+  if(syncing)return;if(!window.crypto||!crypto.subtle){toast('La synchro demande une page en https.');return}
   syncing=true;if(manual)toast('Synchronisation…');
   try{const base=(sy.url||'data/').replace(/\/?$/,'/');
     const kr=await fetch(base+'key.json',{cache:'no-store'});if(!kr.ok)throw new Error('données introuvables ('+kr.status+')');
@@ -690,7 +690,7 @@ function viewProfil(){const p=S.profile,e=estimate();
    <label class="l">Événements « journée entière »<select id="c-ad">${o('busy','Journée bloquée',p.allDay)}${o('ignore','Ignorés',p.allDay)}</select></label></form>
    <p class="small muted" style="margin-top:10px">Après une nuit de travail, aucune séance n'est proposée dans les 6 h qui suivent.</p>`:`<p class="small muted" style="margin:0">Ajoute le secret <b>CALENDAR_URL</b> (ton lien webcal://) dans ton dépôt GitHub : à la synchro suivante, le coach placera tes séances les jours et aux heures où tu ne travailles pas.</p>`}</div>
   <div class="panel" style="margin-top:20px"><h3>Synchronisation Garmin</h3><p class="small muted">Tes données sont récupérées toutes les 3 h par ton dépôt GitHub, chiffrées avec ta phrase secrète. Saisis ici la même phrase que le secret <b>SYNC_PASSPHRASE</b>. Elle reste sur ce téléphone.</p>
-   <form class="f" id="syf"><label class="l">Phrase secrète<input type="password" id="sy-pass" autocomplete="current-password" value="${esc(S.sync&&S.sync.pass||'')}"></label><label class="l">Dossier des données <small>laisse « data/ » sur GitHub Pages</small><input type="text" id="sy-url" value="${esc(S.sync&&S.sync.url||'data/')}"></label></form>
+   <form class="f" id="syf"><label class="l">Phrase secrète<input type="password" id="sy-pass" autocomplete="current-password" value="${esc(S.sync&&S.sync.pass||'')}"></label><label class="l">Dossier des données <small>« data/ » pour tes données sur ce site, sinon l'adresse de ton propre dossier data/ sur GitHub</small><input type="text" id="sy-url" value="${esc(S.sync&&S.sync.url||'data/')}"></label></form>
    <p class="small" style="margin-top:10px">${S.sync&&S.sync.last?'Dernières données Garmin : '+esc(new Date(S.sync.last).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})):'Pas encore synchronisé.'}${S.sync&&S.sync.err?' <span style="color:var(--run)">Erreur : '+esc(S.sync.err)+'</span>':''}</p>
    <button class="btn pri" type="button" id="sy-go">Synchroniser maintenant</button></div>
   <div class="panel" style="margin-top:20px"><h3>Sauvegarde</h3><p class="small muted">Tes données sont stockées dans ce navigateur uniquement. Exporte une sauvegarde de temps en temps.</p>
